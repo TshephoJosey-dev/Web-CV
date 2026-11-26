@@ -84,11 +84,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // PARTICLE ANIMATION (Hero Canvas)
    
     const canvas = document.getElementById('particleCanvas');
+    let particlesActive = true;
+
     if (canvas) {
         const ctx = canvas.getContext('2d');
         let particles = [];
         let animationId = null;
-        let isActive = true;
+        let canvasActive = true;
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -112,7 +114,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function drawParticles() {
-            if (!isActive) return;
+            animationId = null;
+            if (!canvasActive) return;
             
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -167,14 +170,26 @@ document.addEventListener('DOMContentLoaded', function() {
         // Pause when not visible
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                isActive = entry.isIntersecting;
-                if (isActive && !animationId) {
+                canvasActive = entry.isIntersecting && particlesActive;
+                if (canvasActive && !animationId) {
                     drawParticles();
                 }
             });
         }, { threshold: 0.1 });
 
         observer.observe(canvas);
+
+        document.addEventListener('visibilitychange', function() {
+            particlesActive = !document.hidden;
+            const rect = canvas.getBoundingClientRect();
+            canvasActive = particlesActive &&
+                rect.bottom > 0 &&
+                rect.top < window.innerHeight;
+
+            if (canvasActive && !animationId) {
+                drawParticles();
+            }
+        });
     }
     // SCROLL ANIMATIONS
     const scrollElements = document.querySelectorAll('.skill-card, .project-item, .cert-card, .timeline-item, .section-header');
@@ -378,19 +393,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
-
-
-    // PERFORMANCE: Pause animations when tab is hidden
-    document.addEventListener('visibilitychange', function() {
-        if (document.hidden) {
-            // Pause expensive animations
-            isActive = false;
-        } else {
-            isActive = true;
-        }
-    });
-
-  
     // CURSOR GLOW EFFECT (Desktop only)
     if (!window.matchMedia('(pointer: coarse)').matches) {
         const cursorGlow = document.createElement('div');
