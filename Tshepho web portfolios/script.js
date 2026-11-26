@@ -176,8 +176,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
         observer.observe(canvas);
     }
-
-
     // SCROLL ANIMATIONS
     const scrollElements = document.querySelectorAll('.skill-card, .project-item, .cert-card, .timeline-item, .section-header');
 
@@ -463,52 +461,4 @@ function throttle(func, limit) {
         }
     };
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const username = "TshephoJosey-dev";
-    const repoContainer = document.getElementById("githubRepos");
-
-    if (!repoContainer) {
-        console.error("githubRepos container not found in HTML.");
-        return;
-    }
-
-    fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=5`)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("GitHub API error: " + response.status);
-            }
-            return response.json();
-        })
-        .then(data => {
-
-            if (data.length === 0) {
-                repoContainer.innerHTML = "<p>No public repositories found.</p>";
-                return;
-            }
-
-            data.forEach(repo => {
-
-                const repoCard = document.createElement("div");
-                repoCard.classList.add("repo-card");
-
-                repoCard.innerHTML = `
-                    <h3>${repo.name}</h3>
-                    <p>${repo.description || "No description provided"}</p>
-                    <p><strong>Language:</strong> ${repo.language || "Not specified"}</p>
-                    <a href="${repo.html_url}" target="_blank">
-                        View Repository
-                    </a>
-                `;
-
-                repoContainer.appendChild(repoCard);
-            });
-        })
-        .catch(error => {
-            repoContainer.innerHTML = "<p>Unable to load repositories.</p>";
-            console.error("Fetch Error:", error);
-        });
-
-});
 

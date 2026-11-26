@@ -1300,23 +1300,52 @@ img {
 .footer {
     background: var(--color-bg);
     border-top: 1px solid var(--color-border);
-    padding: 30px 0;
+    padding: 36px 0;
 }
 
 .footer-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 24px;
+}
+
+.footer-brand {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-brand span {
+    color: var(--color-accent);
 }
 
 .footer-text {
     font-size: 0.85rem;
     color: var(--color-text-muted);
+    margin-top: 6px;
 }
 
-.footer-credit {
+.footer-links,
+.footer-cv {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-links a,
+.footer-cv {
+    color: var(--color-text-muted);
     font-size: 0.8rem;
-    color: var(--color-text-dim);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover,
+.footer-cv:hover {
+    color: var(--color-accent);
 }
 
 /* ============================================
@@ -1546,8 +1575,13 @@ img {
     
     .footer-content {
         flex-direction: column;
-        gap: 10px;
+        gap: 18px;
         text-align: center;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
     }
 }
 

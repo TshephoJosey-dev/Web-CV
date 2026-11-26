@@ -7,7 +7,7 @@ Responsive portfolio website built using HTML, CSS, and JavaScript.
 - Responsive design
 - Clean UI layout
 - Project showcase section
-- GitHub repository integration
+- CV download
 - Smooth animations and effects
 
 ## 🛠 Tech Stack
