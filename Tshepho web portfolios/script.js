@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
     navToggle.addEventListener('click', function() {
         this.classList.toggle('active');
         navMenu.classList.toggle('active');
+        // Keep the page behind the open mobile menu from scrolling.
         document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
     });
 
@@ -47,6 +48,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetSection = document.querySelector(targetId);
             
             if (targetSection) {
+                // Offset the destination so the fixed navigation does not cover its heading.
                 const navHeight = navbar.offsetHeight;
                 const targetPosition = targetSection.offsetTop - navHeight;
                 
@@ -60,6 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Active section highlighting
     function highlightActiveSection() {
+        // Buffer the scroll position so the active link changes shortly after each section enters view.
         const scrollPosition = window.scrollY + navbar.offsetHeight + 100;
 
         sections.forEach(section => {
@@ -182,6 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.addEventListener('visibilitychange', function() {
             particlesActive = !document.hidden;
             const rect = canvas.getBoundingClientRect();
+            // Resume only when the tab is visible and the hero canvas is inside the viewport.
             canvasActive = particlesActive &&
                 rect.bottom > 0 &&
                 rect.top < window.innerHeight;
@@ -204,6 +208,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     entry.target.classList.add('animate');
                 }
                 
+                // These reveal effects are one-shot; stop observing once an element has animated.
                 scrollObserver.unobserve(entry.target);
             }
         });
@@ -227,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const target = entry.target;
                 const countTo = parseInt(target.getAttribute('data-count'));
                 let count = 0;
+                // Spread the count-up over about two seconds for a smooth visual result.
                 const duration = 2000;
                 const increment = countTo / (duration / 16);
 
@@ -260,6 +266,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const timelineObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    // Reveal timeline entries sequentially instead of animating them together.
                     items.forEach((item, index) => {
                         setTimeout(() => {
                             item.classList.add('animate');
@@ -306,12 +313,12 @@ document.addEventListener('DOMContentLoaded', function() {
             const email = formData.get('email');
             const message = formData.get('message');
             
-            // Create mailto link
+            // The static site has no form backend, so prepare a message for the visitor's email app.
             const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
             const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
             const mailtoLink = `mailto:josey1mogashoa@gmail.com?subject=${subject}&body=${body}`;
             
-            // Open email client
+            // Hand the composed message to the browser's registered email client.
             window.location.href = mailtoLink;
             
             // Reset form
@@ -366,6 +373,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const heroContent = document.querySelector('.hero-content');
     
     if (heroContent && !window.matchMedia('(pointer: coarse)').matches) {
+        // Disable this motion effect on touch-first devices.
         window.addEventListener('scroll', function() {
             const scrolled = window.scrollY;
             const rate = scrolled * 0.3;
@@ -395,6 +403,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     // CURSOR GLOW EFFECT (Desktop only)
     if (!window.matchMedia('(pointer: coarse)').matches) {
+        // Build the glow dynamically so touch devices do not pay for a desktop-only effect.
         const cursorGlow = document.createElement('div');
         cursorGlow.className = 'cursor-glow';
         cursorGlow.style.cssText = `
